@@ -34,6 +34,18 @@ def get_logo_html(width="65px"):
     return f'<img src="{GITHUB_LOGO_URL}" style="width:{width}; height:auto; border-radius:50%; display:inline-block; vertical-align:middle;">'
 
 # UI styling
+# Always use the light theme, even when the visitor's device is in dark mode.
+theme_changed = False
+for option, value in {
+    "theme.base": "light", "theme.primaryColor": "#0f5c45", "theme.backgroundColor": "#f2f4f3",
+    "theme.secondaryBackgroundColor": "#ffffff", "theme.textColor": "#16211d",
+}.items():
+    if st.get_option(option) != value:
+        st._config.set_option(option, value)
+        theme_changed = True
+if theme_changed:
+    st.rerun()  # reload once so the first visitor also gets the light theme
+
 st.markdown("""<style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
 
