@@ -28,174 +28,90 @@ def get_logo_html(width="65px"):
                 with open(local_file, "rb") as f:
                     b64 = base64.b64encode(f.read()).decode()
                 ext = "jpeg" if local_file.endswith(".jpg") else "png"
-                return f'<img src="data:image/{ext};base64,{b64}" style="width:{width}; height:auto; border-radius:50%; border:2px solid #d4af37; box-shadow:0 4px 12px rgba(0,0,0,0.22); display:inline-block; vertical-align:middle;">'
+                return f'<img src="data:image/{ext};base64,{b64}" style="width:{width}; height:auto; border-radius:50%; display:inline-block; vertical-align:middle;">'
             except Exception:
                 pass
-    return f'<img src="{GITHUB_LOGO_URL}" style="width:{width}; height:auto; border-radius:50%; border:2px solid #d4af37; box-shadow:0 4px 12px rgba(0,0,0,0.22); display:inline-block; vertical-align:middle;">'
+    return f'<img src="{GITHUB_LOGO_URL}" style="width:{width}; height:auto; border-radius:50%; display:inline-block; vertical-align:middle;">'
 
-# UI/UX Executive Styling with Enhanced Button Hover Dynamics
+# UI styling
 st.markdown("""<style>
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
 
-html, body, [class*="css"], .stApp {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
-    background-color: #f8fafc !important;
-    color: #0f172a !important;
+:root {
+    --green-900:#0e3a2d; --green-700:#0f5c45; --bg:#f2f4f3; --card:#ffffff;
+    --line:#dde3e1; --ink:#16211d; --muted:#56655f; --amber:#8a4b00; --amber-bg:#fff3e4;
 }
+html, body, .stApp, .stApp input, .stApp textarea, .stApp button, .stApp p, .stApp label, .stApp h1, .stApp h2, .stApp h3, .stApp h4, [data-testid="stSidebar"] small, [data-testid="stSidebar"] b {
+    font-family: 'IBM Plex Sans', -apple-system, 'Segoe UI', Roboto, sans-serif !important;
+}
+.stApp { background: var(--bg); color: var(--ink); }
+header[data-testid="stHeader"] { background: transparent; }
+.block-container { padding: 3rem 2.2rem 3.5rem; max-width: 1320px; }
 
-.block-container {
-    padding-top: 1.2rem;
-    padding-bottom: 3.5rem;
-    max-width: 1380px;
-}
+/* Sidebar */
+[data-testid="stSidebar"] { background: var(--green-900); }
+[data-testid="stSidebar"] p, [data-testid="stSidebar"] h3, [data-testid="stSidebar"] span { color: #ffffff; }
+[data-testid="stSidebar"] hr { border-color: rgba(255,255,255,.18); }
+.brand { display:flex; align-items:center; gap:.75rem; margin-bottom:1rem; }
+.brand b { display:block; font-size:1.1rem; color:#fff; }
+.brand small, .who small { display:block; color:#b7ccc4; font-size:.85rem; }
+.who b { color:#fff; }
 
-/* Sidebar Styling */
-[data-testid="stSidebar"] {
-    background-color: #ffffff !important;
-    border-right: 1px solid #e2e8f0 !important;
+/* Sidebar navigation (radio shown as a menu) */
+[data-testid="stSidebar"] [data-testid="stRadio"], [data-testid="stSidebar"] [data-testid="stRadio"] > div,
+[data-testid="stSidebar"] div[role="radiogroup"] > div, [data-testid="stSidebar"] [data-testid="stElementContainer"]:has([data-testid="stRadio"]) { width:100% !important; }
+[data-testid="stSidebar"] div[role="radiogroup"] { gap:.25rem; width:100%; }
+[data-testid="stSidebar"] div[role="radiogroup"] label {
+    width:100%; margin:0; padding:.6rem .8rem; border-radius:8px; cursor:pointer;
 }
-[data-testid="stSidebar"] * {
-    color: #1e293b !important;
-}
-[data-testid="stSidebar"] .stCaption {
-    color: #64748b !important;
-}
+[data-testid="stSidebar"] div[role="radiogroup"] label > div:first-child:not(:only-child),
+[data-testid="stSidebar"] label[data-testid="stRadioOption"] > div > div:first-child:not([data-testid="stMarkdownContainer"]) { display:none; }
+[data-testid="stSidebar"] div[role="radiogroup"] label:hover { background: rgba(255,255,255,.10); }
+[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) { background:#ffffff; }
+[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) p { color: var(--green-900); font-weight:700; }
+[data-testid="stSidebar"] button { background:transparent !important; border:1px solid rgba(255,255,255,.45) !important; }
+[data-testid="stSidebar"] button:hover { background:rgba(255,255,255,.12) !important; }
 
-/* Hero Section */
-.hero-card {
-    background: linear-gradient(135deg, #4a0e11 0%, #6b1519 55%, #8c1c22 100%);
-    border-radius: 20px;
-    padding: 1.8rem 2.2rem;
-    color: #ffffff !important;
-    border-bottom: 4px solid #d4af37;
-    box-shadow: 0 14px 30px rgba(107, 21, 25, 0.22);
-    margin-bottom: 1.8rem;
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-}
-.hero-card h1 {
-    color: #ffffff !important;
-    margin: 0 !important;
-    font-size: 2.1rem !important;
-    font-weight: 800 !important;
-    letter-spacing: -0.02em;
-}
-.hero-card p {
-    color: #f3e8c8 !important;
-    margin: 0.4rem 0 0 0 !important;
-    font-size: 1rem !important;
-    font-weight: 500;
-}
+/* Page heading */
+.page-head { margin-bottom:1.3rem; }
+.page-head h2 { margin:0; padding:0; font-size:2rem; font-weight:700; color:var(--ink); }
+.page-head p { margin:.25rem 0 0; color:var(--muted); }
 
-/* Metric Cards */
-div[data-testid="stMetric"] {
-    background: #ffffff !important;
-    border: 1px solid #e2e8f0 !important;
-    border-radius: 16px !important;
-    padding: 18px 22px !important;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03) !important;
-    border-top: 4px solid #6b1519 !important;
+/* Cards */
+div[data-testid="stMetric"], div[data-testid="stForm"], div[data-testid="stExpander"] details {
+    background: var(--card); border:1px solid var(--line); border-radius:12px;
 }
-div[data-testid="stMetric"] label {
-    color: #475569 !important;
-    font-weight: 700 !important;
-    font-size: 0.85rem !important;
-    text-transform: uppercase !important;
-    letter-spacing: 0.05em !important;
+div[data-testid="stMetric"] { padding:18px 20px; }
+div[data-testid="stMetric"] label p { color: var(--muted); }
+div[data-testid="stMetricValue"] { font-weight:700; color:var(--ink); }
+div[data-testid="stForm"] { padding:1.3rem 1.4rem; }
+div[data-testid="stExpander"] div[data-testid="stForm"] { border:0; padding:0; }
+div[data-testid="stDataFrame"] { background:var(--card); border-radius:12px; }
+
+/* Buttons */
+.stButton button, .stFormSubmitButton button { border-radius:8px; font-weight:600; min-height:2.8rem; }
+button[kind="primary"], button[kind="primaryFormSubmit"] {
+    background:var(--green-700) !important; border:1px solid var(--green-700) !important; color:#fff !important;
 }
-div[data-testid="stMetric"] [data-testid="stMetricValue"] {
-    color: #0f172a !important;
-    font-weight: 800 !important;
-    font-size: 2rem !important;
+button[kind="primary"] p, button[kind="primaryFormSubmit"] p { color:#fff !important; }
+button[kind="primary"]:hover, button[kind="primaryFormSubmit"]:hover { background:var(--green-900) !important; }
+.main button[kind="secondaryFormSubmit"], [data-testid="stMain"] button[kind="secondaryFormSubmit"] {
+    background:#fff; color:var(--green-700); border:1px solid var(--green-700);
 }
 
-/* Segmented Control Pills Navigation with High-Contrast Hover State */
-div[data-testid="stPills"] {
-    background: #ffffff !important;
-    padding: 0.6rem 0.8rem !important;
-    border-radius: 16px !important;
-    border: 1px solid #cbd5e1 !important;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.03) !important;
+/* Sign-in screen */
+.login-panel {
+    background:var(--green-900); border-radius:16px; min-height:78vh; padding:3rem;
+    display:flex; flex-direction:column; justify-content:flex-end;
 }
-div[data-testid="stPills"] button {
-    border-radius: 12px !important;
-    font-weight: 700 !important;
-    font-size: 0.9rem !important;
-    padding: 0.5rem 1.2rem !important;
-    color: #1e293b !important;
-    background-color: #f1f5f9 !important;
-    border: 1px solid #cbd5e1 !important;
-    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
-}
+.login-panel .eyebrow { color:#b7ccc4; font-weight:600; margin:1.5rem 0 .6rem; }
+.login-panel h1 { color:#fff; font-size:2.8rem; line-height:1.15; padding:0; margin:0 0 1rem; }
+.login-panel p.lead { color:#dbe7e2; font-size:1.1rem; margin:0; }
 
-/* Pill Hover State - Rich Crimson Tint with Gold Highlight */
-div[data-testid="stPills"] button:hover {
-    background-color: #fce8e9 !important;
-    color: #6b1519 !important;
-    border-color: #d4af37 !important;
-    transform: translateY(-1px) !important;
-    box-shadow: 0 4px 12px rgba(107, 21, 25, 0.12) !important;
-}
-
-/* Selected Pill State */
-div[data-testid="stPills"] button[aria-selected="true"] {
-    background: linear-gradient(135deg, #4a0e11, #6b1519) !important;
-    color: #ffffff !important;
-    border: 1px solid #d4af37 !important;
-    box-shadow: 0 4px 14px rgba(107, 21, 25, 0.3) !important;
-}
-
-/* Primary Button Styling & Hover State */
-button[kind="primary"] {
-    background: linear-gradient(135deg, #4a0e11, #6b1519) !important;
-    border: 1px solid #d4af37 !important;
-    border-radius: 10px !important;
-    font-weight: 700 !important;
-    color: #ffffff !important;
-    transition: all 0.25s ease !important;
-}
-button[kind="primary"]:hover {
-    background: linear-gradient(135deg, #6b1519, #8c1c22) !important;
-    box-shadow: 0 6px 16px rgba(107, 21, 25, 0.35) !important;
-    border-color: #f3e8c8 !important;
-    transform: translateY(-1px) !important;
-}
-
-/* Secondary Button Styling & Hover State */
-button[kind="secondary"] {
-    background-color: #ffffff !important;
-    color: #1e293b !important;
-    border: 1px solid #cbd5e1 !important;
-    border-radius: 10px !important;
-    font-weight: 600 !important;
-    transition: all 0.25s ease !important;
-}
-button[kind="secondary"]:hover {
-    background-color: #fce8e9 !important;
-    color: #6b1519 !important;
-    border-color: #6b1519 !important;
-}
-
-.stTextInput input, .stSelectbox select, .stTextArea textarea {
-    background-color: #ffffff !important;
-    color: #0f172a !important;
-    border-radius: 10px !important;
-    border: 1px solid #cbd5e1 !important;
-}
-
-.section-header {
-    display: flex;
-    align-items: center;
-    gap: 1.2rem;
-    padding-bottom: 0.85rem;
-    border-bottom: 2px solid #e2e8f0;
-    margin-bottom: 1.5rem;
-}
-.section-header h2 {
-    color: #6b1519 !important;
-    margin: 0 !important;
-    font-weight: 800 !important;
+@media (max-width: 640px) {
+    .block-container { padding: 3.5rem 1rem 2rem; }
+    .login-panel { min-height:0; padding:1.6rem; }
+    .login-panel h1 { font-size:1.8rem; }
 }
 </style>""", unsafe_allow_html=True)
 
@@ -371,45 +287,35 @@ def metric_row(items):
         col.metric(label, value)
 
 def render_section_header(title, subtitle=""):
-    logo_html = get_logo_html("55px")
-    st.markdown(f'''
-    <div class="section-header">
-        <div>{logo_html}</div>
-        <div>
-            <h2>{title}</h2>
-            {"<p style='margin:0; color:#64748b; font-weight:500; font-size:0.95rem;'>" + subtitle + "</p>" if subtitle else ""}
-        </div>
-    </div>
-    ''', unsafe_allow_html=True)
+    sub_html = f"<p>{subtitle}</p>" if subtitle else ""
+    st.markdown(f'<div class="page-head"><h2>{title}</h2>{sub_html}</div>', unsafe_allow_html=True)
 
 def login_screen():
     logo_html = get_logo_html("80px")
-    st.markdown(f'''
-    <div class="hero-card">
-        <div>{logo_html}</div>
-        <div>
-            <h1>{APP_NAME}</h1>
-            <p>Government Post Graduate College Miran Shah · North Waziristan</p>
-        </div>
-    </div>
-    ''', unsafe_allow_html=True)
-    
-    left, right = st.columns([1.1, 1])
+    left, right = st.columns([1, 1], gap="large", vertical_alignment="center")
     with left:
-        st.subheader("Academic Management Portal")
-        st.write("A centralized system for academic management, student enrollment, course registration, attendance registers, library access, fees, and hostel management.")
-        st.info("Sign in using credentials issued by the college administration.")
+        st.markdown(f'''
+        <div class="login-panel">
+            <div>{logo_html}</div>
+            <p class="eyebrow">College Management System</p>
+            <h1>Government Post Graduate College Miran Shah</h1>
+            <p class="lead">Academic records, attendance, library, fees and hostel management in one place.</p>
+        </div>
+        ''', unsafe_allow_html=True)
     with right:
-        with st.form("login_form", clear_on_submit=False):
-            st.subheader("Account Sign In")
-            username = st.text_input("Username", autocomplete="username")
-            password = st.text_input("Password", type="password", autocomplete="current-password")
-            submit = st.form_submit_button("Sign In to Portal", type="primary", use_container_width=True)
-        if submit:
-            if login(username, password):
-                st.rerun()
-            else:
-                st.error("Authentication failed. Check your username and password.")
+        _, middle, _ = st.columns([1, 5, 1])
+        with middle:
+            with st.form("login_form", clear_on_submit=False):
+                st.subheader("Sign in")
+                username = st.text_input("Username", autocomplete="username")
+                password = st.text_input("Password", type="password", autocomplete="current-password")
+                submit = st.form_submit_button("Sign in", type="primary", use_container_width=True)
+            st.caption("Use the credentials issued by the college administration.")
+            if submit:
+                if login(username, password):
+                    st.rerun()
+                else:
+                    st.error("Authentication failed. Check your username and password.")
 
 def show_announcements(user, manage=False):
     can_manage = manage and user["role"] in ("super_admin", "second_admin", "hod")
@@ -586,7 +492,10 @@ def attendance_module(user):
         q = select(Attendance.attendance_date, Student.student_no, Student.full_name, Course.code, Course.title, Attendance.status).join(Student, Attendance.student_id == Student.id).join(Course, Attendance.course_id == Course.id).order_by(Attendance.attendance_date.desc()).limit(300)
         rows = db.execute(q).all()
         data = [{"Date": d, "Roll No": no, "Student": name, "Course": code, "Title": title, "Status": status} for d,no,name,code,title,status in rows]
-    if data: st.dataframe(pd.DataFrame(data), use_container_width=True, hide_index=True)
+    if data:
+        table = pd.DataFrame(data).style.apply(
+            lambda row: ["background-color:#fff3e4; color:#8a4b00" if row["Status"] == "Absent" else ""] * len(row), axis=1)
+        st.dataframe(table, use_container_width=True, hide_index=True)
 
 def library_module(user):
     render_section_header("Library Catalogue", "Book inventory and availability catalog")
@@ -679,28 +588,14 @@ def ai_assistant(user):
             except Exception as e:
                 st.error(f"Error: {str(e)[:200]}")
 
-def dashboard(user):
+def dashboard(user, nav_area):
     role = user["role"]
-    logo_html = get_logo_html("72px")
-    
-    st.markdown(f'''
-    <div class="hero-card">
-        <div>{logo_html}</div>
-        <div>
-            <h1>Government Post Graduate College Miran Shah</h1>
-            <p>North Waziristan · Academic Management Portal ({ROLE_LABELS.get(role, role)})</p>
-        </div>
-    </div>
-    ''', unsafe_allow_html=True)
 
     with SessionLocal() as db:
         n_students = db.scalar(select(func.count()).select_from(Student)) or 0
         n_users = db.scalar(select(func.count()).select_from(User).where(User.active == True)) or 0
         n_courses = db.scalar(select(func.count()).select_from(Course)) or 0
         n_ann = db.scalar(select(func.count()).select_from(Announcement).where(Announcement.published == True)) or 0
-
-    metric_row([("Active Accounts", n_users), ("Total Students", n_students), ("Courses Offered", n_courses), ("Active Notices", n_ann)])
-    st.write("")
 
     allowed = {
         "super_admin": ["Overview", "Students", "Courses", "Attendance", "Fees", "Library", "Hostel", "Announcements", "User Management", "AI Assistant", "Audit Log"],
@@ -719,20 +614,19 @@ def dashboard(user):
     if state_key not in st.session_state or st.session_state[state_key] not in available:
         st.session_state[state_key] = "Overview"
 
-    selected_module = st.pills(
-        label="Portal Navigation",
-        options=available,
-        default=st.session_state[state_key],
-        key=f"pills_nav_{role}",
+    nav_labels = {"Overview": "Dashboard", "Announcements": "Notices"}
+    selected_module = nav_area.radio(
+        "Portal Navigation",
+        available,
+        format_func=lambda m: nav_labels.get(m, m),
+        key=state_key,
         label_visibility="collapsed"
     )
-    if selected_module:
-        st.session_state[state_key] = selected_module
-
-    st.markdown("<hr style='margin-top:0.6rem; margin-bottom:1.5rem; border-color:#cbd5e1;'>", unsafe_allow_html=True)
 
     if selected_module == "Overview":
-        render_section_header("Overview & Notices", f"Welcome back, {user['full_name']}")
+        render_section_header("Today at the college", f"{date.today():%A, %d %B %Y} · Welcome back, {user['full_name']}")
+        metric_row([("Active accounts", n_users), ("Students enrolled", n_students), ("Courses offered", n_courses), ("Active notices", n_ann)])
+        st.subheader("Notices")
         show_announcements(user, manage=role in ("super_admin", "second_admin", "hod"))
     elif selected_module == "Students": students_module(user)
     elif selected_module == "Courses": courses_module(user)
@@ -758,20 +652,19 @@ def main():
         login_screen()
         return
     with st.sidebar:
-        logo_html = get_logo_html("85px")
-        st.markdown(f'<div style="text-align:center; margin-bottom:0.75rem;">{logo_html}</div>', unsafe_allow_html=True)
-        st.markdown(f"<h3 style='margin:0; text-align:center; color:#6b1519; font-weight:800;'>{user['full_name']}</h3>", unsafe_allow_html=True)
-        st.markdown(f"<p style='text-align:center; color:#475569; font-size:0.88rem; font-weight:700;'>{ROLE_LABELS.get(user['role'], user['role'])}</p>", unsafe_allow_html=True)
-        if user["department"]:
-            st.markdown(f"<p style='text-align:center; color:#64748b; font-size:0.82rem;'>{user['department']}</p>", unsafe_allow_html=True)
+        logo_html = get_logo_html("48px")
+        st.markdown(f'<div class="brand">{logo_html}<div><b>GPGC Miran Shah</b><small>College management</small></div></div>', unsafe_allow_html=True)
+        nav_area = st.container()
         st.divider()
+        details = ROLE_LABELS.get(user["role"], user["role"])
+        if user["department"]:
+            details += f" · {user['department']}"
+        st.markdown(f'<div class="who"><b>{user["full_name"]}</b><small>{details}</small></div>', unsafe_allow_html=True)
         if st.button("Sign Out", use_container_width=True):
             with SessionLocal() as db:
                 audit(db, user["id"], "logout", "User logged out"); db.commit()
             st.session_state.clear(); st.rerun()
-        st.markdown("---")
-        st.caption("GPGC Miran Shah · North Waziristan")
-    dashboard(user)
+    dashboard(user, nav_area)
 
 if __name__ == "__main__":
     main()
