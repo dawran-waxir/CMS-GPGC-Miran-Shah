@@ -1,0 +1,16 @@
+{
+  "name": "college/management-system",
+  "description": "Secure role-based College Management System foundation",
+  "type": "project",
+  "require": {
+    "php": ">=8.2",
+    "ext-pdo": "*",
+    "ext-pdo_mysql": "*",
+    "ext-session": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "app/"
+    }
+  }
+}
