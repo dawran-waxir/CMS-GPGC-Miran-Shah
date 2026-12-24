@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf, head, field, table %}
+{% block content %}
+{{ head('Fees & Dues', 'Student tuition ledgers and fee status') }}
+{% if g.user.role in ADMINS %}<details class="card"><summary>Issue Fee Record</summary><form method="post" class="grid three">{{ csrf() }}
+  <label class="field"><span>Student</span><select name="student">{% for s in students %}<option value="{{ s.id }}">{{ s.student_no }} - {{ s.full_name }}</option>{% endfor %}</select></label>
+  {{ field('Description', 'description', value='Semester Tuition Fee') }}{{ field('Total Amount (PKR)', 'amount', 'number', 0, extra='min="0" step="0.01"') }}
+  {{ field('Paid Amount (PKR)', 'paid', 'number', 0, extra='min="0" step="0.01"') }}{{ field('Due Date', 'due', 'date', today.isoformat()) }}
+  <div class="field end"><button class="btn btn-green">Record Fee</button></div></form></details>{% endif %}
+{{ table(['Roll No', 'Student', 'Description', 'Amount', 'Paid', 'Balance', 'Status'], rows) }}
+{% endblock %}

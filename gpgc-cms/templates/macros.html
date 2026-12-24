@@ -1,0 +1,45 @@
+{% set PATHS = {
+ 'cap':'M22 10 12 5 2 10l10 5 10-5ZM6 12v5c3 2.5 9 2.5 12 0v-5',
+ 'grid':'M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z',
+ 'clipboard':'M9 3h6v4H9zM15 5h3a1 1 0 0 1 1 1v15H5V6a1 1 0 0 1 1-1h3M9 14l2 2 4-4',
+ 'users':'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',
+ 'userplus':'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M19 8v6M22 11h-6',
+ 'usercheck':'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M16 11l2 2 4-4',
+ 'award':'M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12M9 14l-1 8 4-2 4 2-1-8',
+ 'wallet':'M3 6a2 2 0 0 1 2-2h13v4M3 6v12a2 2 0 0 0 2 2h16V8H5a2 2 0 0 1-2-2M17 14h.01',
+ 'case':'M3 7h18v13H3zM8 7V4h8v3M3 13h18',
+ 'megaphone':'M3 11v3h4l9 5V6l-9 5H3ZM20 9a5 5 0 0 1 0 7M8 15v5h3',
+ 'book':'M4 19V5a2 2 0 0 1 2-2h14v18H6a2 2 0 0 1-2-2m0 0a2 2 0 0 1 2-2h14',
+ 'bed':'M3 18V6M3 14h18v4M21 14v-3a2 2 0 0 0-2-2h-8v5M7 12h.01',
+ 'shield':'M12 3 4 6v6c0 5 3.5 8 8 9 4.500-1 8-4 8-9V6l-8-3Z',
+ 'spark':'M13 2 4 14h7l-1 8 9-12h-7l1-8Z',
+ 'history':'M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2',
+ 'logout':'M9 21H4V3h5M16 17l5-5-5-5M21 12H9',
+ 'search':'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16M21 21l-4.3-4.3',
+ 'bell':'M6 9a6 6 0 0 1 12 0c0 7 3 7 3 8H3c0-1 3-1 3-8M10 21h4',
+ 'plus':'M12 5v14M5 12h14','x':'M6 6l12 12M18 6 6 18','menu':'M4 6h16M4 12h16M4 18h16',
+ 'calendar':'M4 5h16v16H4zM8 3v4M16 3v4M4 10h16',
+ 'alert':'M12 3 2 20h20L12 3ZM12 9v5M12 17h.01',
+ 'warn':'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M12 8v5M12 16h.01',
+ 'clock':'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M12 7v5l3 2',
+ 'file':'M6 2h8l5 5v15H6zM14 2v5h5M9 15l2 2 4-4',
+ 'folder':'M3 19V5h6l2 3h10v11H3Z',
+ 'printer':'M7 9V3h10v6M7 17H4V9h16v8h-3M7 14h10v7H7z',
+ 'check':'M2 13l4 4L16 7M12 16l1 1L23 7','send':'M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z',
+ 'user':'M20 21a8 8 0 0 0-16 0M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8','lock':'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4',
+ 'eye':'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6',
+ 'arrow':'M5 12h14M13 6l6 6-6 6','trend':'M3 17l6-6 4 4 8-8M15 7h6v6'
+} %}
+{% macro icon(name) %}<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ PATHS[name] }}"/></svg>{% endmacro %}
+{% macro csrf() %}<input type="hidden" name="csrf" value="{{ csrf_token() }}">{% endmacro %}
+{% macro head(title, subtitle='') %}<div class="page-head"><h1>{{ title }}</h1>{% if subtitle %}<p>{{ subtitle }}</p>{% endif %}</div>{% endmacro %}
+{% macro field(label, name, type='text', value='', required=False, placeholder='', extra='') %}
+<label class="field"><span>{{ label }}</span><input type="{{ type }}" name="{{ name }}" value="{{ value }}" placeholder="{{ placeholder }}" {{ 'required' if required }} {{ extra|safe }}></label>
+{% endmacro %}
+{% macro table(headers, rows) %}
+<div class="card table-card"><div class="table-wrap"><table>
+<thead><tr>{% for h in headers %}<th>{{ h }}</th>{% endfor %}</tr></thead>
+<tbody>{% for row in rows %}<tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>
+{% else %}<tr><td colspan="{{ headers|length }}" class="empty">No records yet.</td></tr>{% endfor %}</tbody>
+</table></div></div>
+{% endmacro %}

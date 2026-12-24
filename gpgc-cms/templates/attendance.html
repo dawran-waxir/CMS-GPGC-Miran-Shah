@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon, csrf, head, table %}
+{% block content %}
+<div class="row between wrap"><div class="page-head"><h1>Mark Attendance</h1><p><em>Everyone starts as present. Change only the exceptions.</em></p></div>
+  {% if roster %}<button type="button" class="btn btn-mint" data-all-present>{{ icon('check') }} Mark All Present</button>{% endif %}</div>
+<form class="card grid filters" data-autosubmit>
+  <label class="field"><span class="caps">CLASS</span><select name="class">{% for g_ in groups %}<option {{ 'selected' if g_ == label }}>{{ g_ }}</option>{% endfor %}</select></label>
+  <label class="field"><span class="caps">SUBJECT</span><select name="course">{% for c in courses %}<option value="{{ c.id }}" {{ 'selected' if course and c.id == course.id }}>{{ c.title }} ({{ c.code }})</option>{% endfor %}</select></label>
+  <label class="field"><span class="caps">DATE</span><input type="date" name="date" value="{{ day.isoformat() }}"></label>
+  <label class="field"><span class="caps">PERIOD</span><select name="period">{% for n, text in periods.items() %}<option value="{{ n }}" {{ 'selected' if n == period }}>{{ text }}</option>{% endfor %}</select></label>
+</form>
+{% if roster %}
+<form method="post" id="register">{{ csrf() }}
+  <input type="hidden" name="class" value="{{ label }}"><input type="hidden" name="course" value="{{ course.id }}">
+  <input type="hidden" name="date" value="{{ day.isoformat() }}"><input type="hidden" name="period" value="{{ period }}">
+  <div class="card row between wrap counts"><div class="row wrap">
+    {% for value, text in statuses.items() %}<span class="count {{ value }}">● <b data-count="{{ value }}">0</b> {{ text }}</span>{% endfor %}</div>
+    <small class="muted">{{ roster|length }} students</small></div>
+  {% for r in roster %}
+  <div class="card student-row">
+    <i class="avatar">{{ r.student.full_name.split()[-1][0] }}</i>
+    <div class="grow"><b>{{ r.student.full_name }}</b> <span class="muted">{{ r.student.student_no }}</span>
+      <small class="{{ 'red' if r.month is not none and r.month < 75 }}">{{ 'No record this month' if r.month is none else r.month ~ '% this month' }}</small></div>
+    <div class="segmented">{% for value, text in statuses.items() %}<label class="{{ value }}"><input type="radio" name="status_{{ r.student.id }}" value="{{ value }}" {{ 'checked' if r.status == value }}><span>{{ text }}</span></label>{% endfor %}</div>
+  </div>
+  {% endfor %}
+  <div class="submit-bar card"><small>Total Class Strength: <b>{{ roster|length }} Students</b> • Ready to finalize register</small>
+    <button class="btn btn-gradient">{{ icon('send') }} Submit Register ({{ roster|length }} Students)</button></div>
+</form>
+{% else %}<div class="card"><p class="muted">Add at least one course (assigned to you, for teachers) and one active student to mark attendance.</p></div>{% endif %}
+<details class="card"><summary>Recent attendance entries</summary>{{ table(['Date', 'Roll No', 'Student', 'Course', 'Status'], log) }}</details>
+{% endblock %}

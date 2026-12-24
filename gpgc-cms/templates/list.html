@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% from "macros.html" import head, table %}
+{% block content %}{{ head(title, subtitle) }}{{ table(headers, rows) }}{% endblock %}

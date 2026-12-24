@@ -1,0 +1,38 @@
+{% extends "root.html" %}
+{% from "macros.html" import icon, csrf %}
+{% block body %}
+<div class="login">
+  <section class="login-hero">
+    <div class="brand"><i>{{ icon('cap') }}</i><div><b>GPGC Miran Shah</b><small>College Management System</small></div></div>
+    <div>
+      <span class="hero-badge">Academic Portal • {{ 'Spring' if today.month < 8 else 'Fall' }} {{ today.year }}</span>
+      <h1>Government Post Graduate College Miran Shah</h1>
+      <p>Attendance, results and student records in one place. Empowering faculty and administration with real-time campus insights.</p>
+      <div class="hero-stats">
+        <div><b>{{ '{:,}'.format(counts.students) }}</b><small>Students</small></div>
+        <div><b>{{ counts.departments }}</b><small>Departments</small></div>
+        <div><b>{{ '—' if counts.present is none else counts.present ~ '%' }}</b><small>Present Today</small></div>
+      </div>
+    </div>
+    <footer><span>North Waziristan • Khyber Pakhtunkhwa</span></footer>
+  </section>
+  <section class="login-side">
+    <div class="login-card">
+      <h2>Welcome back</h2>
+      <p class="muted">Sign in to access your college workspace.</p>
+      {% if error %}<div class="flash error">{{ error }}</div>{% endif %}
+      <span class="label caps">I AM A</span>
+      <div class="role-tabs">{% for role in ['Teacher', 'Admin', 'Student'] %}<button type="button" class="{{ 'active' if loop.first }}" data-role="{{ role }}">{{ role }}</button>{% endfor %}</div>
+      <form method="post">{{ csrf() }}
+        <label class="field"><span>User ID</span><div class="with-icon">{{ icon('user') }}<input name="username" required autocomplete="username" placeholder="Your teacher user ID" id="username"></div></label>
+        <label class="field"><span>Password</span><div class="with-icon">{{ icon('lock') }}<input type="password" name="password" required autocomplete="current-password" id="password"><button type="button" data-reveal="#password" aria-label="Show password">{{ icon('eye') }}</button></div></label>
+        <div class="row between"><label class="check"><input type="checkbox" name="keep" value="1"> Keep me signed in</label>
+          {% if demo %}<button class="link" form="demo-form">Demo Mode</button>{% endif %}</div>
+        <button class="btn btn-gradient block">Sign In to Portal {{ icon('arrow') }}</button>
+      </form>
+      {% if demo %}<form id="demo-form" method="post" action="{{ url_for('auth.demo') }}">{{ csrf() }}</form>{% endif %}
+      <p class="forgot">Forgot your password? <b>Ask the college office to reset it.</b></p>
+    </div>
+  </section>
+</div>
+{% endblock %}
