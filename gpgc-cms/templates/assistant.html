@@ -1,9 +1,0 @@
-{% extends "base.html" %}
-{% from "macros.html" import csrf, head %}
-{% block content %}
-{{ head('AI Academic Assistant', 'Powered by Groq') }}
-{% if not ready %}<div class="flash error">Set GROQ_API_KEY in your host's environment variables to use the assistant.</div>
-{% else %}<form method="post" class="card stack">{{ csrf() }}<label class="field"><span>Your Query</span><textarea name="prompt" rows="4" required placeholder="Ask any study, procedural, or academic question...">{{ prompt }}</textarea></label><div><button class="btn btn-green">Ask AI Assistant</button></div></form>{% endif %}
-{% if error %}<div class="flash error">{{ error }}</div>{% endif %}
-{% if answer %}<div class="card"><p class="pre">{{ answer }}</p></div>{% endif %}
-{% endblock %}
