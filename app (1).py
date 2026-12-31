@@ -50,12 +50,12 @@ PAGE = """<!doctype html><html lang="en"><meta charset="utf-8">
 *{box-sizing:border-box}body{margin:0;font-family:'Plus Jakarta Sans',Segoe UI,sans-serif;background:#f8fafc;color:#0f172a}
 [hidden]{display:none!important}
 #login{display:flex;flex-wrap:wrap;min-height:100vh}
-.hero{flex:1 1 320px;padding:48px 36px;color:#fff;background:linear-gradient(150deg,#0f766e,#0d9488,#4338ca)}
+.hero{flex:1 1 320px;padding:48px 36px;color:#fff;background:linear-gradient(135deg,#064e3b,#0f766e,#1d4ed8)}
 .hero h1{font-size:2.6rem;margin:0 0 16px;max-width:11em}
 .side{flex:1 1 320px;display:grid;place-items:center;padding:24px}
 .card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:24px;width:100%;max-width:340px}
 input,select{display:block;width:100%;padding:10px;margin:4px 0 14px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
-button{border:0;border-radius:8px;padding:10px 16px;font:inherit;cursor:pointer;color:#fff;background:linear-gradient(90deg,#0d9488,#4f46e5)}
+button{border:0;border-radius:8px;padding:10px 16px;font:inherit;cursor:pointer;color:#fff;background:linear-gradient(90deg,#0f766e,#2563eb)}
 header{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:#0f766e;color:#fff}
 nav{display:flex;flex-wrap:wrap;gap:8px;padding:16px 20px}nav button[aria-current]{outline:3px solid #0f172a}
 main{padding:0 20px 40px}.wrap{overflow-x:auto}
